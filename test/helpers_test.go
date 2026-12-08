@@ -107,14 +107,15 @@ func setup(t *testing.T, opts envOptions) *testEnv {
 }
 
 // execSQLFile menjalankan file SQL per statement (dipisah ";").
+// Komentar dibuang lebih dulu, karena komentar bisa berisi ";".
 func execSQLFile(t *testing.T, pool *pgxpool.Pool, path string) {
 	t.Helper()
 	content, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("read %s: %v", path, err)
 	}
-	for _, stmt := range strings.Split(string(content), ";") {
-		if strings.TrimSpace(stripComments(stmt)) == "" {
+	for _, stmt := range strings.Split(stripComments(string(content)), ";") {
+		if strings.TrimSpace(stmt) == "" {
 			continue
 		}
 		if _, err := pool.Exec(context.Background(), stmt); err != nil {
