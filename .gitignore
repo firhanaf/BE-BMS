@@ -1,0 +1,28 @@
+# Environment & secret
+.env
+
+# Binary hasil build
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/adapter
+/mock
+
+# Test & coverage
+*.test
+*.out
+coverage.*
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Folder kerja lokal (tidak ikut dikirim)
+_to_delete/
+_reference/
